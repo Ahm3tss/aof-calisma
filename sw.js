@@ -1,5 +1,19 @@
-const V="aof-5ce3dc716d",CORE=["./", "davranis.html", "gunluk.html", "hukuk-temel.html", "idare.html", "iktisat.html", "index.html", "ingilizce.html", "siyasi-tarih.html", "uluslararasi-hukuk.html", "uluslararasi-politika.html", "manifest.json", "icon-192.png", "icon-512.png", "assets/inf/hukuk-temel-u1-p1.bin", "assets/inf/hukuk-temel-u2-p1.bin", "assets/inf/hukuk-temel-u2-p2.bin", "assets/inf/hukuk-temel-u3-p1.bin", "assets/inf/hukuk-temel-u4-p1.bin", "assets/inf/hukuk-temel-u4-p2.bin", "assets/inf/iktisat-u1-p1.bin", "assets/inf/iktisat-u1-p2.bin", "assets/inf/iktisat-u1-p3.bin", "assets/inf/iktisat-u1-p4.bin", "assets/inf/iktisat-u1-p5.bin", "assets/inf/iktisat-u2-p1.bin", "assets/inf/iktisat-u2-p2.bin", "assets/inf/iktisat-u2-p3.bin", "assets/inf/iktisat-u2-p4.bin", "assets/inf/iktisat-u2-p5.bin", "assets/inf/iktisat-u2-p6.bin", "assets/inf/iktisat-u3-p1.bin", "assets/inf/iktisat-u3-p2.bin", "assets/inf/iktisat-u3-p3.bin", "assets/inf/iktisat-u4-p1.bin", "assets/inf/iktisat-u4-p2.bin", "assets/inf/iktisat-u4-p3.bin", "assets/inf/iktisat-u4-p4.bin"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
- e.respondWith(caches.match(r,{ignoreSearch:true}).then(h=>{const n=fetch(r).then(x=>{if(x&&(x.ok||x.type==="opaque")){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x}).catch(()=>h);return h||n}))});
+const scope = self.registration.scope;
+const prefix = "aof:" + scope + ":";
+const V = prefix + "aof-52d625788a", CORE = ["./", "davranis.html", "gunluk.html", "hukuk-temel.html", "idare.html", "iktisat.html", "index.html", "ingilizce.html", "siyasi-tarih.html", "uluslararasi-hukuk.html", "uluslararasi-politika.html", "manifest.json", "icon-192.png", "icon-512.png", "assets/inf/hukuk-temel-u1-p1.bin", "assets/inf/hukuk-temel-u2-p1.bin", "assets/inf/hukuk-temel-u2-p2.bin", "assets/inf/hukuk-temel-u3-p1.bin", "assets/inf/hukuk-temel-u4-p1.bin", "assets/inf/hukuk-temel-u4-p2.bin", "assets/inf/hukuk-temel-u5-p1.bin", "assets/inf/hukuk-temel-u6-p1.bin", "assets/inf/hukuk-temel-u6-p2.bin", "assets/inf/hukuk-temel-u7-p1.bin", "assets/inf/hukuk-temel-u7-p2.bin", "assets/inf/hukuk-temel-u8-p1.bin", "assets/inf/hukuk-temel-u8-p2.bin", "assets/inf/iktisat-u1-p1.bin", "assets/inf/iktisat-u1-p2.bin", "assets/inf/iktisat-u1-p3.bin", "assets/inf/iktisat-u1-p4.bin", "assets/inf/iktisat-u1-p5.bin", "assets/inf/iktisat-u2-p1.bin", "assets/inf/iktisat-u2-p2.bin", "assets/inf/iktisat-u2-p3.bin", "assets/inf/iktisat-u2-p4.bin", "assets/inf/iktisat-u2-p5.bin", "assets/inf/iktisat-u2-p6.bin", "assets/inf/iktisat-u3-p1.bin", "assets/inf/iktisat-u3-p2.bin", "assets/inf/iktisat-u3-p3.bin", "assets/inf/iktisat-u4-p1.bin", "assets/inf/iktisat-u4-p2.bin", "assets/inf/iktisat-u4-p3.bin", "assets/inf/iktisat-u4-p4.bin", "assets/inf/iktisat-u5-p1.bin", "assets/inf/iktisat-u5-p2.bin", "assets/inf/iktisat-u5-p3.bin", "assets/inf/iktisat-u6-p1.bin", "assets/inf/iktisat-u6-p2.bin", "assets/inf/iktisat-u6-p3.bin", "assets/inf/iktisat-u6-p4.bin", "assets/inf/iktisat-u7-p1.bin", "assets/inf/iktisat-u7-p2.bin", "assets/inf/iktisat-u7-p3.bin", "assets/inf/iktisat-u7-p4.bin", "assets/inf/iktisat-u7-p5.bin"];
+self.addEventListener("install", e => e.waitUntil(
+  caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())
+));
+self.addEventListener("activate", e => e.waitUntil((async () => {
+  const obsolete = (await caches.keys()).filter(k => k.startsWith(prefix) && k !== V);
+  await Promise.all(obsolete.map(k => caches.delete(k)));
+  await self.clients.claim();
+})()));
+self.addEventListener("fetch", e => {
+  const r = e.request;
+  if (r.method !== "GET" || !r.url.startsWith(scope) || r.url.startsWith(scope + "misafir/")) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(V);
+    return (await cache.match(r, { ignoreSearch: true })) || fetch(r);
+  })());
+});
