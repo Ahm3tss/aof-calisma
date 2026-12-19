@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = "aof:" + scope + ":";
-const V = prefix + "aof-1fbf10b96b", CORE = ["./", "davranis.html", "gunluk.html", "hukuk-temel.html", "idare.html", "iktisat.html", "index.html", "ingilizce.html", "siyasi-tarih.html", "uluslararasi-hukuk.html", "uluslararasi-politika.html", "manifest.json", "icon-192.png", "icon-512.png"];
+const V = prefix + "aof-2d5bfa084b", CORE = ["./", "davranis.html", "gunluk.html", "hukuk-temel.html", "idare.html", "iktisat.html", "index.html", "ingilizce.html", "siyasi-tarih.html", "uluslararasi-hukuk.html", "uluslararasi-politika.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(
   caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())
 ));
